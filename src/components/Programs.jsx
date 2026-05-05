@@ -7,37 +7,37 @@ const programs = [
     icon: Dumbbell,
     title: 'Premium Equipment',
     description: 'Train with the best modern machines and free weights suited for all muscle groups.',
-    image: '/images/training-area.png',
+    image: '/images/training-area.webp',
   },
   {
     icon: UserCheck,
     title: 'Personalized Training',
     description: 'Expert trainers dedicated to crafting custom workout plans just for you.',
-    image: '/images/personal-training.png',
+    image: '/images/personal-training.webp',
   },
   {
     icon: Apple,
     title: 'Diet & Nutrition Guidance',
     description: 'Comprehensive diet plans to complement your workouts and accelerate your results.',
-    image: '/images/hero-bg.png',
+    image: '/images/hero-bg.webp',
   },
   {
     icon: Sparkles,
     title: 'Clean & Hygienic Environment',
     description: 'A spotless, safe, and air-conditioned space to focus entirely on your health.',
-    image: '/images/cardio-zone.png',
+    image: '/images/cardio-zone.webp',
   },
   {
     icon: Heart,
     title: 'Friendly Environment',
     description: 'A supportive community that motivates you to be the best version of yourself.',
-    image: '/images/crossfit.png',
+    image: '/images/crossfit.webp',
   },
   {
     icon: Activity,
     title: 'For All Fitness Levels',
     description: 'Whether you are a beginner or a pro, our programs scale to match your capability.',
-    image: '/images/training-area.png',
+    image: '/images/training-area.webp',
   },
 ];
 

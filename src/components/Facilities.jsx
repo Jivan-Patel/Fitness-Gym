@@ -4,11 +4,11 @@ import { fadeInUp, staggerContainer, staggerItem, defaultViewport } from '../uti
 import { X } from 'lucide-react';
 
 const galleryImages = [
-  { src: '/images/hero-bg.png', label: 'Main Floor', span: 'lg:col-span-2 lg:row-span-2' },
-  { src: '/images/training-area.png', label: 'Premium Equipment', span: '' },
-  { src: '/images/cardio-zone.png', label: 'AC Gym Environment', span: '' },
-  { src: '/images/crossfit.png', label: 'Spacious Training Area', span: 'lg:col-span-2' },
-  { src: '/images/personal-training.png', label: 'Personal Training Zone', span: '' },
+  { src: '/images/hero-bg.webp', label: 'Main Floor', span: 'lg:col-span-2 lg:row-span-2' },
+  { src: '/images/training-area.webp', label: 'Premium Equipment', span: '' },
+  { src: '/images/cardio-zone.webp', label: 'AC Gym Environment', span: '' },
+  { src: '/images/crossfit.webp', label: 'Spacious Training Area', span: 'lg:col-span-2' },
+  { src: '/images/personal-training.webp', label: 'Personal Training Zone', span: '' },
 ];
 
 export default function Facilities() {

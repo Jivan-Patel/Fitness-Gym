@@ -51,7 +51,7 @@ export default function About() {
           >
             <div className="relative rounded-2xl overflow-hidden group">
               <img
-                src="/images/real.png"
+                src="/images/real.webp"
                 alt="Shreeji Fitness Training Area"
                 className="w-full h-[500px] object-cover img-zoom"
                 loading="lazy"

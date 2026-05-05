@@ -55,7 +55,7 @@ export default function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero-bg.png"
+          src="/images/hero-bg.webp"
           alt="Shreeji Fitness Gym Interior"
           className="w-full h-full object-cover"
           loading="eager"

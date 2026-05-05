@@ -55,7 +55,7 @@ export default function Navbar() {
           {/* Logo */}
           <a href="#home" className="flex items-center gap-3 group" onClick={(e) => handleNavClick(e, '#home')}>
             <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center p-1 shadow-lg shadow-accent/20">
-              <img src="/images/logo.png" alt="Shreeji Fitness Logo" className="w-full rounded-full h-full object-center scale-120 overflow-hidden" />
+              <img src="/images/logo.webp" alt="Shreeji Fitness Logo" className="w-full rounded-full h-full object-center scale-120 overflow-hidden" />
             </div>
             <span className="text-2xl font-outfit font-black tracking-wider text-text-primary group-hover:text-accent transition-colors duration-300 uppercase">
               Shreeji Fitness
