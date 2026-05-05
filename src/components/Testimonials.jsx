@@ -16,6 +16,12 @@ const testimonials = [
     rating: 5,
     text: 'Good atmosphere, good work and Experience.',
   },
+  {
+    name: 'Rahul Solanki',
+    duration: 'Member since 6 Months',
+    rating: 4,
+    text: 'Best gym in Naranpar, trainer support is very good',
+  },
 ];
 
 export default function Testimonials() {

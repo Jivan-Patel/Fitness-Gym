@@ -53,9 +53,17 @@ export default function Contact() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Contact Form */}
           <motion.div variants={fadeInLeft} initial="hidden" whileInView="visible" viewport={defaultViewport}>
+            <div className="mb-8">
+              <h3 className="text-2xl sm:text-3xl font-outfit font-bold text-text-primary mb-3">
+                Send Us a Message
+              </h3>
+              <p className="text-base text-text-muted font-inter leading-relaxed">
+                Have questions or need help? Fill out the form and our team will get back to you shortly.
+              </p>
+            </div>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label htmlFor="contact-name" className="block text-sm font-outfit font-medium text-text-muted mb-2">Your Name</label>
+                <label htmlFor="contact-name" className="block text-sm font-outfit font-semibold text-text-primary mb-2.5">Your Name *</label>
                 <input
                   id="contact-name"
                   type="text"
@@ -63,20 +71,21 @@ export default function Contact() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Enter your full name"
-                  className="w-full px-5 py-3.5 bg-bg-tertiary border border-border rounded-xl text-text-primary font-inter placeholder:text-text-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all duration-300"
+                  className="w-full px-5 py-3.5 bg-bg-tertiary border border-border rounded-xl text-text-primary font-inter placeholder:text-text-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all duration-300 hover:border-border/60"
                 />
               </div>
               <div>
-                <label htmlFor="contact-message" className="block text-sm font-outfit font-medium text-text-muted mb-2">Message</label>
+                <label htmlFor="contact-message" className="block text-sm font-outfit font-semibold text-text-primary mb-2.5">Message *</label>
                 <textarea
                   id="contact-message"
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Tell us about your fitness goals..."
-                  className="w-full px-5 py-3.5 bg-bg-tertiary border border-border rounded-xl text-text-primary font-inter placeholder:text-text-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all duration-300 resize-none"
+                  className="w-full min-h-[160px] px-5 py-3.5 bg-bg-tertiary border border-border rounded-xl text-text-primary font-inter placeholder:text-text-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all duration-300 resize-none hover:border-border/60"
                 />
               </div>
+
               <button
                 type="submit"
                 className="w-full py-4 accent-gradient text-white font-outfit font-semibold text-lg rounded-xl hover:shadow-lg hover:shadow-accent/30 transition-all duration-300 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2"
@@ -84,48 +93,75 @@ export default function Contact() {
                 {submitted ? (
                   <>Sent! ✓</>
                 ) : (
-                  <><Send className="w-5 h-5" /> Send via WhatsApp</>
+                  <><Send className="w-5 h-5" /> Send Message via WhatsApp</>
                 )}
               </button>
             </form>
+            <p className="text-xs text-text-muted text-center mt-3">
+              ⚡ We usually respond within minutes on WhatsApp
+            </p>
           </motion.div>
 
-          {/* Map & Info */}
-          <motion.div variants={fadeInRight} initial="hidden" whileInView="visible" viewport={defaultViewport} className="space-y-8">
-            {/* Contact Cards */}
-            <div className="space-y-4">
-              {contactInfo.map((info) => (
-                <div key={info.title} className="flex items-start gap-4 p-5 glass-card rounded-xl hover:border-accent/20 transition-colors duration-300 group">
-                  <div className="w-11 h-11 rounded-lg accent-gradient flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                    <info.icon className="w-5 h-5 text-white" />
+          {/* Contact Info & CTA Container */}
+          <motion.div variants={fadeInRight} initial="hidden" whileInView="visible" viewport={defaultViewport}>
+            <div className="glass-card rounded-2xl p-6 sm:p-8">
+              {/* Contact Cards Section */}
+              <div className="space-y-4 mb-6">
+                {contactInfo.map((info) => (
+                  <div key={info.title} className="flex items-start gap-4 p-4 bg-white/5 rounded-lg hover:bg-white/10 transition-colors duration-300 group">
+                    <div className="w-10 h-10 rounded-lg accent-gradient flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <info.icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="text-sm font-outfit font-semibold text-text-primary mb-1">{info.title}</h4>
+                      {info.lines.map((line, i) => (
+                        <p key={i} className="text-sm text-text-muted font-inter leading-relaxed">{line}</p>
+                      ))}
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="text-sm font-outfit font-semibold text-text-primary mb-1">{info.title}</h4>
-                    {info.lines.map((line, i) => (
-                      <p key={i} className="text-sm text-text-muted font-inter leading-relaxed">{line}</p>
-                    ))}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
+
+              {/* Divider */}
+              <div className="h-px bg-gradient-to-r from-accent/20 via-accent/40 to-accent/20 my-5" />
+
+              {/* Direct Action Buttons */}
+              <div className="space-y-3">
+                <p className="text-center text-xs font-outfit font-semibold text-text-subtle uppercase tracking-widest mb-4">
+                  Start Your Fitness Journey
+                </p>
+                <a
+                  href="tel:+919023190794"
+                  className="flex items-center justify-center gap-2 w-full py-3.5 accent-gradient text-white font-outfit font-semibold text-base rounded-xl hover:shadow-lg hover:shadow-accent/30 transition-all duration-300 hover:scale-[1.02] active:scale-95"
+                >
+                  <Phone className="w-4 h-4" />
+                  Call Now
+                </a>
+                <a
+                  href="https://wa.me/919023190794?text=Hi!%20I'm%20interested%20in%20joining%20Shreeji%20Fitness."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full py-3.5 bg-[#25D366] text-white font-outfit font-semibold text-base rounded-xl hover:bg-[#20BD5A] transition-all duration-300 hover:scale-[1.02] active:scale-95"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Chat on WhatsApp
+                </a>
+              </div>
             </div>
-
-
-            {/* WhatsApp Direct */}
-            <a
-              href="https://wa.me/919023190794?text=Hi!%20I'm%20interested%20in%20joining%20Shreeji%20Fitness."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-3 w-full py-4 bg-[#25D366] text-white font-outfit font-semibold rounded-xl hover:bg-[#20BD5A] transition-all duration-300 hover:scale-[1.02] active:scale-95"
-            >
-              <MessageCircle className="w-5 h-5" />
-              Chat on WhatsApp
-            </a>
           </motion.div>
         </div>
 
         {/* Full Width Google Map */}
-        <motion.div variants={fadeInUp} initial="hidden" whileInView="visible" viewport={defaultViewport} className="mt-12 lg:mt-16">
-          <div className="rounded-xl overflow-hidden border border-border h-[400px]">
+        <motion.div variants={fadeInUp} initial="hidden" whileInView="visible" viewport={defaultViewport} className="mt-16 lg:mt-20">
+          <div className="mb-6">
+            <h3 className="text-2xl sm:text-3xl font-outfit font-bold text-text-primary mb-2">
+              Visit Our Location
+            </h3>
+            <p className="text-base text-text-muted font-inter leading-relaxed">
+              We&apos;re conveniently located in Bhuj. Drop by anytime during our working hours!
+            </p>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-border h-[300px] sm:h-[400px] lg:h-[500px] hover:border-border/60 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-accent/10">
             <iframe
               title="Shreeji Fitness Location"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3669.6041118974435!2d69.58528876304631!3d23.11158374324554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395121a60a716117%3A0x6e19320faaf6ea43!2sSHREEJI%20FITNESS!5e0!3m2!1sen!2sin!4v1777912842056!5m2!1sen!2sin"

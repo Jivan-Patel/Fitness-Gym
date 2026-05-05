@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Programs from './components/Programs';
+import WhyChooseUs from './components/WhyChooseUs';
 import Facilities from './components/Facilities';
 import Pricing from './components/Pricing';
 import Testimonials from './components/Testimonials';
@@ -37,6 +38,7 @@ export default function App() {
           <Hero />
           <About />
           <Programs />
+          <WhyChooseUs />
           <Facilities />
           <Pricing />
           <Testimonials />

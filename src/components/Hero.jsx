@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { heroTextReveal, staggerContainer, staggerItem, fadeInUp } from '../utils/animations';
-import { ChevronDown, Users, Award, Star } from 'lucide-react';
+import { ChevronDown, Users, Award, Star, Phone, MessageCircle } from 'lucide-react';
 
 const stats = [
   { icon: Users, value: 500, suffix: '+', label: 'Active Members' },
@@ -105,6 +105,13 @@ export default function Hero() {
             >
               Join Now & Transform Yourself!
             </button>
+            <a
+              href="tel:+919023190794"
+              className="px-6 py-3 bg-white/10 border border-accent/50 text-white font-outfit font-bold text-base rounded-xl hover:bg-accent hover:border-accent transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2"
+            >
+              <Phone className="w-5 h-5" />
+              Call Now
+            </a>            
           </motion.div>
           <motion.p variants={heroTextReveal} className="mt-6 text-accent font-outfit font-bold text-xl tracking-widest uppercase">
             Your Only Limit Is You.
