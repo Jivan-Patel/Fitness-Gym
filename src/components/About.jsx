@@ -40,8 +40,8 @@ export default function About() {
       <div className="absolute top-1/2 -left-40 w-80 h-80 bg-accent/5 rounded-full blur-[120px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Image */}
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          {/* Image & Why Choose Us */}
           <motion.div
             variants={fadeInLeft}
             initial="hidden"
@@ -57,12 +57,32 @@ export default function About() {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-bg-primary/60 to-transparent" />
+
+              {/* Floating badge - placed inside image */}
+              <div className="absolute bottom-4 right-4 glass-card rounded-lg px-4 py-2 glow-accent backdrop-blur-sm">
+                <p className="text-2xl sm:text-3xl font-outfit font-bold text-accent leading-none">1+</p>
+                <p className="text-xs sm:text-sm text-text-muted font-inter">Year of Excellence</p>
+              </div>
             </div>
-            {/* Floating badge */}
-            <div className="absolute -bottom-6 -right-4 sm:right-6 glass-card rounded-xl px-6 py-4 glow-accent">
-              <p className="text-3xl font-outfit font-bold text-accent">1+</p>
-              <p className="text-sm text-text-muted font-inter">Year of Excellence</p>
-            </div>
+
+            {/* Why Choose Us - Below Image */}
+            <motion.div
+              variants={fadeInLeft}
+              initial="hidden"
+              whileInView="visible"
+              viewport={defaultViewport}
+              className="mt-16 bg-bg-tertiary/50 p-6 rounded-2xl border border-white/5"
+            >
+              <h3 className="text-xl font-outfit font-bold text-accent mb-4 uppercase tracking-wider">Why Choose Us?</h3>
+              <ul className="grid gap-3">
+                {whyChooseUs.map((item, index) => (
+                  <li key={index} className="flex items-center gap-2 text-text-primary font-inter text-sm">
+                    <CheckCircle2 className="w-5 h-5 text-accent shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           </motion.div>
 
           {/* Content */}
@@ -121,25 +141,7 @@ export default function About() {
               ))}
             </motion.div>
 
-            {/* Why Choose Us */}
-            <motion.div
-              variants={fadeInRight}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              className="mt-12 bg-bg-tertiary/50 p-6 rounded-2xl border border-white/5"
-            >
-              <h3 className="text-xl font-outfit font-bold text-accent mb-4 uppercase tracking-wider">Why Choose Us?</h3>
-              <ul className="grid sm:grid-cols-2 gap-3">
-                {whyChooseUs.map((item, index) => (
-                  <li key={index} className="flex items-center gap-2 text-text-primary font-inter text-sm">
-                    <CheckCircle2 className="w-5 h-5 text-accent shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
             </motion.div>
-          </motion.div>
         </div>
       </div>
     </section>
